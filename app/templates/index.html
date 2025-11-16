@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cardápio</h2>
+<div class="produtos">
+{% for p in produtos %}
+  <div class="produto">
+    <h3>{{ p.nome }}</h3>
+    <p>{{ p.descricao }}</p>
+    <p>R$ {{ '{:.2f}'.format(p.preco) }}</p>
+    <p>Estoque: {{ p.estoque }}</p>
+    <a href="{{ url_for('main.produto_detail', id=p.id) }}">Detalhes</a> |
+    <a href="{{ url_for('main.add_carrinho', prod_id=p.id) }}">Adicionar</a>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

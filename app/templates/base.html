@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Cafeteria Gourmet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('main.index') }}">Cafeteria Gourmet</a></h1>
+    <nav>
+      <a href="{{ url_for('main.index') }}">Cardápio</a> |
+      <a href="{{ url_for('main.carrinho') }}">Carrinho ({{ session.get('cart')|length if session.get('cart') else 0 }})</a> |
+      <a href="{{ url_for('main.admin_produtos') }}">Admin</a> |
+      {% if session.get('user_id') %}
+        Olá, {{ session.get('user_name') }} | <a href="{{ url_for('main.logout') }}">Sair</a>
+      {% else %}
+        <a href="{{ url_for('main.login') }}">Login</a> | <a href="{{ url_for('main.register') }}">Cadastrar</a>
+      {% endif %}
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, msg in messages %}
+            <li class="{{ category }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <hr>
+    <p>Cafeteria Gourmet — Projeto Integrador</p>
+  </footer>
+</body>
+</html>

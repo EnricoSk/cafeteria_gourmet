@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Carrinho</h2>
+{% if cart %}
+<table>
+  <tr><th>Produto</th><th>Qtde</th><th>Preço</th><th>Subtotal</th><th></th></tr>
+  {% for pid, item in cart.items() %}
+  <tr>
+    <td>{{ item.nome }}</td>
+    <td>{{ item.qtd }}</td>
+    <td>R$ {{ '{:.2f}'.format(item.preco) }}</td>
+    <td>R$ {{ '{:.2f}'.format(item.preco*item.qtd) }}</td>
+    <td><a href="{{ url_for('main.remove_carrinho', prod_id=pid) }}">Remover</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<p>Total: R$ {{ '{:.2f}'.format(total) }}</p>
+<a href="{{ url_for('main.checkout') }}">Finalizar Pedido</a>
+{% else %}
+<p>Carrinho vazio.</p>
+{% endif %}
+{% endblock %}

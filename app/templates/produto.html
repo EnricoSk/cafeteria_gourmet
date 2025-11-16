@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ produto.nome }}</h2>
+<p>{{ produto.descricao }}</p>
+<p>R$ {{ '{:.2f}'.format(produto.preco) }}</p>
+<p>Estoque: {{ produto.estoque }}</p>
+<a href="{{ url_for('main.add_carrinho', prod_id=produto.id) }}">Adicionar ao carrinho</a>
+{% endblock %}

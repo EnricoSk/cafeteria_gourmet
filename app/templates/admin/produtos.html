@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin — Produtos</h2>
+
+<h3>Adicionar produto</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.nome.label }}<br>{{ form.nome }}<br>
+  {{ form.descricao.label }}<br>{{ form.descricao }}<br>
+  {{ form.preco.label }}<br>{{ form.preco }}<br>
+  {{ form.estoque.label }}<br>{{ form.estoque }}<br>
+  {{ form.categoria.label }}<br>{{ form.categoria }}<br>
+  <button type="submit">Salvar</button>
+</form>
+
+<h3>Lista de produtos</h3>
+<table>
+  <tr><th>ID</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr>
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.nome }}</td>
+    <td>R$ {{ '{:.2f}'.format(p.preco) }}</td>
+    <td>{{ p.estoque }}</td>
+    <td>
+      <form method="post" action="{{ url_for('main.admin_delete_produto', id=p.id) }}" style="display:inline;">
+        <button type="submit">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

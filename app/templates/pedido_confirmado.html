@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pedido #{{ order.id }} confirmado</h2>
+<p>Cliente: {{ order.cliente_nome }} ({{ order.cliente_email }})</p>
+<p>Total: R$ {{ '{:.2f}'.format(order.total) }}</p>
+<p>Status: {{ order.status }}</p>
+<a href="{{ url_for('main.index') }}">Voltar ao cardápio</a>
+{% endblock %}

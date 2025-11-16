@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar Produto — {{ produto.nome }}</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.nome.label }}<br>{{ form.nome }}<br>
+  {{ form.descricao.label }}<br>{{ form.descricao }}<br>
+  {{ form.preco.label }}<br>{{ form.preco }}<br>
+  {{ form.estoque.label }}<br>{{ form.estoque }}<br>
+  {{ form.categoria.label }}<br>{{ form.categoria }}<br>
+  <button type="submit">Atualizar</button>
+  <a href="{{ url_for('main.admin_produtos') }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">
+  <label>Nome:</label><br>
+  <input name="nome" required><br>
+  <label>E-mail:</label><br>
+  <input name="email" type="email" required><br>
+  <p>Total: R$ {{ '{:.2f}'.format(total) }}</p>
+  <button type="submit">Confirmar pedido (pagamento simulado)</button>
+</form>
+{% endblock %}

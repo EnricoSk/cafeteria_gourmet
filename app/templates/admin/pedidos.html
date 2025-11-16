@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin — Pedidos</h2>
+<table>
+  <tr><th>ID</th><th>Cliente</th><th>Total</th><th>Status</th><th>Data</th><th>Ação</th></tr>
+  {% for o in pedidos %}
+  <tr>
+    <td>{{ o.id }}</td>
+    <td>{{ o.cliente_nome }}<br>{{ o.cliente_email }}</td>
+    <td>R$ {{ '{:.2f}'.format(o.total) }}</td>
+    <td>{{ o.status }}</td>
+    <td>{{ o.data_pedido }}</td>
+    <td>
+      <form method="post" action="{{ url_for('main.update_pedido_status', id=o.id) }}">
+        <select name="status">
+          <option value="EM_PREPARO" {% if o.status=='EM_PREPARO' %}selected{% endif %}>EM_PREPARO</option>
+          <option value="ENVIADO" {% if o.status=='ENVIADO' %}selected{% endif %}>ENVIADO</option>
+          <option value="ENTREGUE" {% if o.status=='ENTREGUE' %}selected{% endif %}>ENTREGUE</option>
+        </select>
+        <button type="submit">Atualizar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
